@@ -51,7 +51,6 @@ const Banner = () => {
       className="relative min-h-screen w-full overflow-hidden bg-black"
     >
 
-      {/* Background */}
         <Image
             src={image.home_banner}
             alt="Krypton banner"
@@ -65,10 +64,8 @@ const Banner = () => {
 
         <div className="relative z-10 mx-auto grid min-h-screen max-w-[1600px] grid-cols-1 items-center gap-12 px-6 pb-16 pt-32 text-white sm:px-10 md:px-14 lg:grid-cols-9 lg:gap-6 lg:px-20 lg:pb-10 lg:pt-28">
 
-            {/* LEFT CONTENT */}
             <div className="relative flex flex-col gap-5 lg:col-span-5">
 
-            {/* Decorative Shape */}
             <motion.div
                 initial={{ opacity: 0, x: -80, rotate: -30 }}
                 animate={{ opacity: 1, x: 0, rotate: 0 }}
@@ -78,7 +75,6 @@ const Banner = () => {
                 <Image src={image.shape2} alt="" />
             </motion.div>
 
-            {/* Rotating Shape */}
             <motion.div
                 animate={{ rotate: 360 }}
                 transition={{
@@ -91,7 +87,6 @@ const Banner = () => {
                 <Image src={image.shape3} alt="" />
             </motion.div>
 
-            {/* Floating Shape */}
             <motion.div
                 animate={{
                 y: [0, -18, 0],
@@ -107,7 +102,6 @@ const Banner = () => {
                 <Image src={image.shape3} alt="" />
             </motion.div>
 
-            {/* Welcome Text */}
             <motion.p
                 initial={{ opacity: 0, x: -35 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -118,7 +112,6 @@ const Banner = () => {
                 Welcome To Krypton Digital Studio
             </motion.p>
 
-            {/* Main Heading */}
             <motion.h1
                 variants={headingVariants}
                 initial="hidden"
