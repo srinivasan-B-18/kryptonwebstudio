@@ -148,7 +148,7 @@ const Banner = () => {
                 transition={{ delay: 0.5 }}
             >
                 <h2 className="w-fit rounded-full border border-lime-500/40 bg-lime-500/5 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-lime-400 sm:text-sm">
-                Independent Web Developer
+                FreeLancer Web Developer
                 </h2>
             </motion.div>
 
@@ -214,9 +214,9 @@ const Banner = () => {
                 repeat: Infinity,
                 ease: 'linear',
                 }}
-                className="pointer-events-none absolute -right-2 -top-8 z-0 w-24 sm:w-36 lg:right-0 lg:w-[200px]"
+                className="pointer-events-none absolute left-20 bottom-10 z-0 w-24 sm:w-36 lg:right-0 lg:w-[200px]"
             >
-                <Image src={image.shape1} alt="" />
+                <Image src={image.shape2} alt="" className='opacity-60'/>
             </motion.div>
 
             <motion.div
@@ -241,10 +241,11 @@ const Banner = () => {
                 className="relative z-10"
             >
                 <Image
-                src={image.img1}
+                src='/banner.png'
                 alt="Srinivasan - Web Developer"
-                priority
-                className="relative mx-auto w-full max-w-[350px] object-contain lg:max-w-full"
+                width={400}
+                height={400}
+                className="relative mx-auto w-full max-w-[350px] object-cover lg:max-w-full"
                 />
             </motion.div>
 

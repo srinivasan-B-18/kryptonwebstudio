@@ -30,7 +30,7 @@ const SectionOne = () => {
             img: image.d5
         },
         {
-            title: 'Website Maintenance',
+            title: 'Web Maintenance',
             description: 'Keep your website updated, secure, and performing well with ongoing maintenance and regular improvements.',
             icon: image.icon4,
             img: image.d6
