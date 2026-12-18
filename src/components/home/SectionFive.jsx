@@ -18,6 +18,15 @@ const SectionFive = () => {
       link: 'https://wooden-craft-one.vercel.app/'
     },
     {
+      number: '03',
+      name: 'Raja Fitness Studio',
+      category: 'Fitness Gym',
+      description: 'A modern fitness website showcasing gym programs, expert trainers, membership plans, and facilities through a bold and engaging digital experience.',
+      tech: ['Next.js', 'Tailwind CSS'],
+      img: image.p3,
+      link: 'https://rajafitnessdemo.vercel.app/'
+    },
+    {
       number: '02',
       name: 'FAGGRO',
       category: 'Agriculture & E-Commerce',
