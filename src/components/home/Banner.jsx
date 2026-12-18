@@ -93,28 +93,21 @@ const Banner = () => {
             </motion.p>
 
             {/* Main Heading */}
+            
             <motion.h1
-              initial={{ opacity: 0, y: 45 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
+            initial={{ opacity: 0, y: 45 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
                 duration: 1,
                 delay: 0.15,
                 ease: [0.22, 1, 0.36, 1],
-              }}
-              className="font-heading text-[clamp(2.7rem,7.5vw,7.5rem)] font-bold uppercase leading-[0.98] tracking-[-0.065em] sm:leading-[0.92] lg:leading-[0.88]"
+            }}
+            className="w-full max-w-5xl font-heading text-left tracking-wider text-7xl font-bold uppercase "
             >
-              Your Business.
-              <br />
-
-              Our Digital
-              <br />
-
-              <span className="text-lime-500">
-                Expertise
-              </span>
-
-              <span className="text-lime-500">.</span>
+            <span className="block">Your Business.</span>
+            <span className="block text-lime-500">Our Digital Expertise.</span>
             </motion.h1>
+
 
             {/* Tagline */}
             <motion.p
