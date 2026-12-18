@@ -76,7 +76,6 @@ const steps = [
 const SectionFour = () => {
   return (
     <section className="relative w-full min-h-screen px-6 md:px-20 py-24 bg-[#080B12] text-white overflow-hidden">
-
       {/* Heading */}
       <div className="flex flex-col justify-center items-center gap-6 tracking-widest text-center">
         <div className="flex flex-col items-center">

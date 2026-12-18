@@ -1,250 +1,281 @@
 
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
-import { image } from '@/assets/assets'
 import { motion } from 'framer-motion'
+import {
+  FaArrowUpRightFromSquare,
+  FaArrowDown,
+  FaCode,
+  FaLayerGroup,
+  FaGlobe,
+} from 'react-icons/fa6'
+
+const services = [
+  'Website Development',
+  'Creative Web Design',
+  'E-commerce Solutions',
+]
 
 const Banner = () => {
-    const text = "I'm Srinivasan"
-
-    const headingVariants = {
-        hidden: {},
-        visible: {
-        transition: {
-            staggerChildren: 0.065,
-            delayChildren: 0.3,
-        },
-        },
-    }
-
-    const letterVariants = {
-        hidden: {
-        opacity: 0,
-        y: 45,
-        filter: 'blur(10px)',
-        },
-        visible: {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        transition: {
-            duration: 0.7,
-            ease: 'easeOut',
-        },
-        },
-    }
-
-    const fadeUp = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.8, ease: 'easeOut' },
-        },
-    }
-
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full overflow-hidden bg-black"
+      className="relative flex min-h-screen w-full flex-col overflow-hidden bg-[#080908] text-white"
     >
+      {/* Background Video */}
+      <video
+        src="/vdo.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className="absolute inset-0 h-full w-full object-cover opacity-40"
+      />
 
-        <Image
-            src={image.home_banner}
-            alt="Krypton banner"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-        />
+      {/* Background Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#080908] via-[#080908]/90 to-[#080908]/50" />
 
-        <div className="absolute inset-0 bg-black/50" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#080908] via-transparent to-[#080908]/70" />
 
-        <div className="relative z-10 mx-auto grid min-h-screen max-w-[1600px] grid-cols-1 items-center gap-12 px-6 pb-16 pt-32 text-white sm:px-10 md:px-14 lg:grid-cols-9 lg:gap-6 lg:px-20 lg:pb-10 lg:pt-28">
+      {/* Grid Background */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.05]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)',
+          backgroundSize: '70px 70px',
+        }}
+      />
 
-            <div className="relative flex flex-col gap-5 lg:col-span-5">
+      {/* Lime Glow */}
+      <div className="pointer-events-none absolute -right-40 top-1/4 h-[300px] w-[300px] rounded-full bg-lime-500/10 blur-[120px] sm:h-[450px] sm:w-[450px]" />
 
-            <motion.div
-                initial={{ opacity: 0, x: -80, rotate: -30 }}
-                animate={{ opacity: 1, x: 0, rotate: 0 }}
-                transition={{ duration: 1.2, ease: 'easeOut' }}
-                className="absolute -left-10 top-10 -z-10 w-16 sm:w-24 lg:-left-20 lg:w-[120px]"
-            >
-                <Image src={image.shape2} alt="" />
-            </motion.div>
+      {/* Main Container */}
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1600px] flex-col justify-between px-5 pb-6 pt-28 sm:px-8 sm:pb-8 sm:pt-32 md:px-12 lg:px-16 xl:px-20">
 
-            <motion.div
-                animate={{ rotate: 360 }}
-                transition={{
-                duration: 70,
-                repeat: Infinity,
-                ease: 'linear',
-                }}
-                className="pointer-events-none absolute bottom-20 right-5 -z-10 w-6 sm:right-20 lg:right-40"
-            >
-                <Image src={image.shape3} alt="" />
-            </motion.div>
+        {/* Top Information */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="flex items-center justify-between gap-4"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="h-[2px] w-7 shrink-0 bg-lime-500 sm:w-10" />
 
-            <motion.div
-                animate={{
-                y: [0, -18, 0],
-                rotate: [0, 15, 0],
-                }}
-                transition={{
-                duration: 6,
-                repeat: Infinity,
-                ease: 'easeInOut',
-                }}
-                className="pointer-events-none absolute left-24 top-20 -z-10 w-6"
-            >
-                <Image src={image.shape3} alt="" />
-            </motion.div>
+            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/60 sm:text-[10px] sm:tracking-[0.3em]">
+              Welcome To Krypton Digital Studio
+            </p>
+          </div>
 
+          <p className="hidden shrink-0 text-[10px] uppercase tracking-[0.2em] text-white/40 md:block">
+            Chennai, Tamil Nadu
+          </p>
+        </motion.div>
+
+        {/* Hero Content */}
+        <div className="grid flex-1 grid-cols-1 items-center gap-10 py-14 sm:gap-12 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-12">
+
+          {/* Left Content */}
+          <div className="min-w-0 lg:col-span-8 xl:col-span-9">
+
+            {/* Introduction */}
             <motion.p
-                initial={{ opacity: 0, x: -35 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9, ease: 'easeOut' }}
-                className="text-sm font-bold uppercase tracking-[0.3em] text-lime-500"
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="mb-5 text-sm font-medium tracking-wide text-white/50 sm:mb-7 sm:text-base"
             >
-                Welcome To Krypton Digital Studio
+              Hello, I'm Srinivasan.
+              <span className="ml-2 text-lime-500">✳</span>
             </motion.p>
 
+            {/* Main Heading */}
             <motion.h1
-                variants={headingVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="font-heading text-5xl uppercase leading-tight sm:text-6xl md:text-7xl xl:text-8xl"
+              initial={{ opacity: 0, y: 45 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 1,
+                delay: 0.15,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="font-heading text-[clamp(2.7rem,7.5vw,7.5rem)] font-bold uppercase leading-[0.98] tracking-[-0.065em] sm:leading-[0.92] lg:leading-[0.88]"
             >
-                {text.split('').map((char, index) => (
-                <motion.span
-                    key={index}
-                    variants={letterVariants}
-                    className="inline-block"
-                    style={{
-                    color: char === "'" ? '#84cc16' : 'inherit',
-                    }}
-                >
-                    {char === ' ' ? '\u00A0' : char}
-                </motion.span>
-                ))}
+              Your Business.
+              <br />
+
+              Our Digital
+              <br />
+
+              <span className="text-lime-500">
+                Expertise
+              </span>
+
+              <span className="text-lime-500">.</span>
             </motion.h1>
 
-            <motion.div
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ delay: 0.5 }}
-            >
-                <h2 className="w-fit rounded-full border border-lime-500/40 bg-lime-500/5 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-lime-400 sm:text-sm">
-                FreeLancer Web Developer
-                </h2>
-            </motion.div>
-
+            {/* Tagline */}
             <motion.p
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="text-2xl font-semibold leading-snug sm:text-3xl md:text-4xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.35 }}
+              className="mt-5 max-w-xl text-xl font-semibold leading-tight tracking-tight text-white sm:text-2xl md:text-3xl lg:text-4xl"
             >
-                I Build Digital Experiences
-                <br className="hidden sm:block" />
-                <span className="text-lime-500">
-                {' '}That Move Your Business Forward.
+              Let's create something
+              <span className="text-lime-500"> extraordinary.</span>
+            </motion.p>
+
+            {/* Description and Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="mt-8 flex flex-col gap-7 sm:mt-10 lg:flex-row lg:items-center lg:justify-between"
+            >
+              <p className="max-w-[430px] text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
+                We bring your ideas to life through powerful websites
+                that make your brand stand out and leave a lasting
+                impression.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+
+                <Link
+                  href="#projects"
+                  className="group flex min-h-[52px] items-center justify-between gap-8 border border-lime-500 bg-lime-500 px-5 py-4 text-[10px] font-bold uppercase tracking-wider text-black transition-all duration-300 hover:bg-transparent hover:text-lime-500 sm:px-7 sm:text-[11px]"
+                >
+                  Explore Work
+
+                  <FaArrowUpRightFromSquare
+                    className="text-base transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </Link>
+
+                <Link
+                  href="#contactUs"
+                  className="group flex min-h-[52px] items-center gap-3 px-2 py-3 text-[10px] font-bold uppercase tracking-wider text-white/75 transition-colors hover:text-lime-500 sm:text-[11px]"
+                >
+                  Let's Talk
+
+                  <FaArrowUpRightFromSquare
+                    className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </Link>
+
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Information Panel */}
+          <motion.div
+            initial={{ opacity: 0, x: 35 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.6 }}
+            className="w-full lg:col-span-4 xl:col-span-3"
+          >
+            <div className="border border-white/10 bg-black/40 p-5 backdrop-blur-xl sm:p-7">
+
+              {/* Panel Heading */}
+              <div className="mb-7 flex items-center justify-between sm:mb-10">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-white/40">
+                  Capabilities
                 </span>
-            </motion.p>
 
-            <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className="text-base font-medium text-gray-300 sm:text-lg"
-            >
-                Let&apos;s create something amazing together.
-            </motion.p>
+                <span className="h-2 w-2 rounded-full bg-lime-500 shadow-[0_0_12px_#84cc16]" />
+              </div>
 
-            <motion.div
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.5 }}
-                className="mt-4 flex flex-wrap gap-4"
-            >
-                <motion.div whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.96 }}>
-                <Link
-                    href="#contactUs"
-                    className="block rounded-full border border-dashed border-white px-6 py-3 text-sm font-semibold transition-all duration-300 hover:bg-white hover:text-black sm:text-base"
-                >
-                    Get In Touch ↗
-                </Link>
-                </motion.div>
+              {/* Services */}
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:grid-cols-1 lg:gap-7">
+                {services.map((service, index) => (
+                  <div
+                    key={service}
+                    className="group flex items-start gap-4"
+                  >
+                    <span className="pt-1 text-[10px] text-lime-500">
+                      0{index + 1}
+                    </span>
 
-                <motion.div whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.96 }}>
-                <Link
-                    href="#projects"
-                    className="block rounded-full border-2 border-lime-500 bg-lime-500 px-6 py-3 text-sm font-semibold text-black transition-all duration-300 hover:bg-transparent hover:text-white sm:text-base"
-                >
-                    View My Work ↗
-                </Link>
-                </motion.div>
-            </motion.div>
+                    <p className="text-xs font-medium text-white/65 transition-colors group-hover:text-lime-400 sm:text-sm">
+                      {service}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Approach */}
+              <div className="mt-8 border-t border-white/10 pt-5 sm:mt-12 sm:pt-6">
+                <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-white/35">
+                  Our Approach
+                </p>
+
+                <p className="text-sm leading-7 text-white/65">
+                  Understanding Your Business.
+                  <span className="text-lime-500">
+                    {' '}Designing Your Future.
+                  </span>
+                </p>
+              </div>
 
             </div>
 
-            <div className="relative mx-auto w-full max-w-[380px] lg:col-span-4 lg:max-w-none">
+            {/* Panel Footer */}
+            <div className="mt-4 flex items-center justify-between px-1">
+              <span className="text-[9px] uppercase tracking-[0.2em] text-white/30">
+                KRYPTON / DIGITAL
+              </span>
 
-            <motion.div
-                animate={{ rotate: 360 }}
-                transition={{
-                duration: 35,
-                repeat: Infinity,
-                ease: 'linear',
-                }}
-                className="pointer-events-none absolute left-20 bottom-10 z-0 w-24 sm:w-36 lg:right-0 lg:w-[200px]"
-            >
-                <Image src={image.shape2} alt="" className='opacity-60'/>
-            </motion.div>
-
-            <motion.div
-                initial={{
-                opacity: 0,
-                x: 100,
-                scale: 0.85,
-                filter: 'blur(12px)',
-                }}
-                whileInView={{
-                opacity: 1,
-                x: 0,
-                scale: 1,
-                filter: 'blur(0px)',
-                }}
-                viewport={{ once: true }}
-                transition={{
-                duration: 1.3,
-                delay: 0.2,
-                ease: [0.22, 1, 0.36, 1],
-                }}
-                className="relative z-10"
-            >
-                <Image
-                src='/banner.png'
-                alt="Srinivasan - Web Developer"
-                width={400}
-                height={400}
-                className="relative mx-auto w-full max-w-[350px] object-cover lg:max-w-full"
-                />
-            </motion.div>
-
+              <span className="text-[9px] text-lime-500">
+                EST. 2026
+              </span>
             </div>
-
+          </motion.div>
         </div>
+
+        {/* Bottom Information */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.9 }}
+          className="grid grid-cols-1 gap-5 border-t border-white/10 py-6 sm:grid-cols-3 sm:items-center sm:py-7"
+        >
+
+          {/* Availability */}
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute h-full w-full animate-ping rounded-full bg-lime-400 opacity-60" />
+
+              <span className="relative h-2 w-2 rounded-full bg-lime-500" />
+            </span>
+
+            <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-white/55 sm:tracking-[0.2em]">
+              Available for new projects
+            </p>
+          </div>
+
+          {/* Icons */}
+          <div className="hidden items-center justify-center gap-7 text-white/35 sm:flex">
+            <FaCode size={16} />
+            <FaLayerGroup size={16} />
+            <FaGlobe size={16} />
+          </div>
+
+          {/* Discover More */}
+          <Link
+            href="#about"
+            className="group flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/45 transition-colors hover:text-lime-500 sm:justify-end"
+          >
+            Discover More
+
+            <FaArrowDown
+              size={13}
+              className="transition-transform group-hover:translate-y-1"
+            />
+          </Link>
+
+        </motion.div>
+      </div>
     </section>
   )
 }

@@ -1,159 +1,227 @@
 
+'use client'
+
+import React, { useState } from 'react'
 import Link from 'next/link'
-import React from 'react'
-import { FaEnvelope, FaInstagram, FaWhatsapp } from 'react-icons/fa6'
-import { FaArrowUpRightFromSquare } from 'react-icons/fa6'
+import {
+  FaInstagram,
+  FaWhatsapp,
+  FaArrowUpRightFromSquare,
+} from 'react-icons/fa6'
 
 const ContactUs = () => {
-  return (
-    <section id='contactUs' className="w-full min-h-screen bg-gradient-to-bl from-olive-900 to-lime-800 px-6 md:px-20 py-24">
+  const [formData, setFormData] = useState({
+    name: '',
+    project: '',
+    details: '',
+  })
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
+  const whatsappNumber = '918838694221'
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+
+    const message = `Hello Krypton Digital Studio!
+
+My Name: ${formData.name}
+
+Project Type: ${formData.project}
+
+Project Details:
+${formData.details}
+
+I'm interested in working with you. Let's discuss my project!`
+
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+
+    window.open(whatsappURL, '_blank')
+  }
+
+  return (
+    <section
+      id="contactUs"
+      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-black via-[#14200b] to-lime-950 px-6 py-24 md:px-20"
+    >
+
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-lime-500/10 blur-[120px]" />
+
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-lime-400/10 blur-[120px]" />
+
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 md:grid-cols-2">
 
         {/* Left Side */}
         <div className="text-white">
 
-          <p className="text-sm tracking-[0.4em] text-lime-300 mb-6">
+          <p className="mb-6 text-sm font-semibold tracking-[0.4em] text-lime-400">
             HAVE A PROJECT IN MIND?
           </p>
 
-          <h1 className="text-5xl md:text-7xl font-bold tracking-wide">
-            Contact <span className="text-lime-300">Us.</span>
+          <h1 className="text-5xl font-bold tracking-wide md:text-7xl">
+            Let's <span className="text-lime-400">Connect.</span>
           </h1>
 
-          <h2 className="text-2xl mt-5 font-semibold">
-            Let's Work Together.
+          <h2 className="mt-5 text-2xl font-semibold">
+            Turn Your Ideas Into Reality.
           </h2>
 
-          <p className="text-white/70 leading-8 mt-5 max-w-lg">
+          <p className="mt-5 max-w-lg leading-8 text-white/60">
             Have an idea or a project waiting to come to life?
             Let's turn your vision into a powerful digital experience.
-            Get in touch and let's create something amazing.
+            Reach out and let's build something amazing together.
           </p>
 
-          {/* Contact Details */}
-          <div className="mt-12 space-y-7">
+          {/* Social Links */}
+          <div className="mt-12 space-y-6">
 
+            {/* WhatsApp */}
             <Link
-              href="mailto:krypton.websites@gmail.com"
-              className="flex items-center gap-5 group"
-            >
-              <div className="w-12 h-12 rounded-full bg-black/20 flex items-center justify-center text-xl group-hover:bg-lime-300 group-hover:text-black transition">
-                <FaEnvelope />
-              </div>
-
-              <div>
-                <p className="text-xs text-white/50 tracking-widest">EMAIL</p>
-                <p className="text-lg group-hover:text-lime-300 transition">
-                  krypton.websites@gmail.com
-                </p>
-              </div>
-
-              <FaArrowUpRightFromSquare className="ml-auto" />
-            </Link>
-
-            <Link
-              href="https://instagram.com/krypton.websites"
+              href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
-              className="flex items-center gap-5 group"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-5"
             >
-              <div className="w-12 h-12 rounded-full bg-black/20 flex items-center justify-center text-xl group-hover:bg-lime-300 group-hover:text-black transition">
-                <FaInstagram />
-              </div>
-
-              <div>
-                <p className="text-xs text-white/50 tracking-widest">INSTAGRAM</p>
-                <p className="text-lg group-hover:text-lime-300 transition">
-                  krypton.websites
-                </p>
-              </div>
-
-              <FaArrowUpRightFromSquare className="ml-auto" />
-            </Link>
-
-            <Link
-              href="https://wa.me/91YOURNUMBER"
-              target="_blank"
-              className="flex items-center gap-5 group"
-            >
-              <div className="w-12 h-12 rounded-full bg-black/20 flex items-center justify-center text-xl group-hover:bg-lime-300 group-hover:text-black transition">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-white/5 text-2xl transition duration-300 group-hover:border-lime-400 group-hover:bg-lime-400 group-hover:text-black">
                 <FaWhatsapp />
               </div>
 
               <div>
-                <p className="text-xs text-white/50 tracking-widest">WHATSAPP</p>
-                <p className="text-lg group-hover:text-lime-300 transition">
+                <p className="text-xs tracking-widest text-white/40">
+                  WHATSAPP
+                </p>
+                <p className="mt-1 text-lg font-semibold transition group-hover:text-lime-400">
                   Let's Chat
                 </p>
               </div>
 
-              <FaArrowUpRightFromSquare className="ml-auto" />
+              <FaArrowUpRightFromSquare className="ml-auto text-white/40 transition group-hover:text-lime-400" />
+            </Link>
+
+            {/* Instagram */}
+            <Link
+              href="https://instagram.com/krypton.websites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-5"
+            >
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-white/5 text-2xl transition duration-300 group-hover:border-lime-400 group-hover:bg-lime-400 group-hover:text-black">
+                <FaInstagram />
+              </div>
+
+              <div>
+                <p className="text-xs tracking-widest text-white/40">
+                  INSTAGRAM
+                </p>
+                <p className="mt-1 text-lg font-semibold transition group-hover:text-lime-400">
+                  @krypton.websites
+                </p>
+              </div>
+
+              <FaArrowUpRightFromSquare className="ml-auto text-white/40 transition group-hover:text-lime-400" />
             </Link>
 
           </div>
+
+          {/* Availability */}
+          <div className="mt-12 flex items-center gap-3">
+            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-lime-400" />
+            <p className="text-sm tracking-wide text-white/50">
+              Available for freelance projects
+            </p>
+          </div>
+
         </div>
 
         {/* Right Side - Contact Form */}
-        <div className="bg-black/20 backdrop-blur-xl border border-white/20 rounded-2xl p-7 md:p-10 text-white">
+        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 text-white shadow-2xl backdrop-blur-xl md:p-10">
 
-          <h2 className="text-3xl font-semibold mb-2">
-            Let's Talk.
-          </h2>
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold">
+              Start a Project<span className="text-lime-400">.</span>
+            </h2>
 
-          <p className="text-white/60 mb-8">
-            Tell me a little about your project.
-          </p>
+            <p className="mt-3 text-sm leading-6 text-white/50">
+              Share your ideas and let's discuss how we can bring them to life.
+            </p>
+          </div>
 
-          <form className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6">
 
+            {/* Name */}
             <div>
-              <label className="text-sm mb-2 block">Your Name</label>
+              <label className="mb-2 block text-sm font-medium text-white/80">
+                Your Name
+              </label>
+
               <input
                 type="text"
+                required
+                value={formData.name}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
                 placeholder="Enter your name"
-                className="w-full bg-black/20 border border-white/20 rounded-lg p-4 outline-none focus:border-lime-300 transition"
+                className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-sm outline-none transition placeholder:text-white/30 focus:border-lime-400"
               />
             </div>
 
+            {/* Project Type */}
             <div>
-              <label className="text-sm mb-2 block">Email Address</label>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="w-full bg-black/20 border border-white/20 rounded-lg p-4 outline-none focus:border-lime-300 transition"
-              />
-            </div>
+              <label className="mb-2 block text-sm font-medium text-white/80">
+                Project Type
+              </label>
 
-            <div>
-              <label className="text-sm mb-2 block">Project Type</label>
               <select
-                defaultValue=""
-                className="w-full bg-black/20 border border-white rounded-lg p-4 outline-none focus:border-lime-300 transition"
+                required
+                value={formData.project}
+                onChange={(e) =>
+                  setFormData({ ...formData, project: e.target.value })
+                }
+                className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-sm text-white outline-none transition focus:border-lime-400"
               >
-                <option className='bg-black' value="" disabled>Select a service</option>
-                <option className='bg-black'>Personal Website</option>
-                <option className='bg-black'>E-Commerce Website</option>
-                <option className='bg-black'>Admin Dashboard</option>
-                <option className='bg-black'>Landing Page</option>
-                <option className='bg-black'>Other</option>
+                <option value="" disabled className="bg-black">
+                  Select a service
+                </option>
+                <option className="bg-black">Personal Website</option>
+                <option className="bg-black">Business Website</option>
+                <option className="bg-black">E-Commerce Website</option>
+                <option className="bg-black">Admin Dashboard</option>
+                <option className="bg-black">Landing Page</option>
+                <option className="bg-black">Website Redesign</option>
+                <option className="bg-black">Other</option>
               </select>
             </div>
 
+            {/* Project Details */}
             <div>
-              <label className="text-sm mb-2 block">Project Details</label>
+              <label className="mb-2 block text-sm font-medium text-white/80">
+                Project Details
+              </label>
+
               <textarea
+                required
                 rows="4"
-                placeholder="Tell me about your idea..."
-                className="w-full bg-black/20 border border-white/20 rounded-lg p-4 outline-none focus:border-lime-300 transition resize-none"
+                value={formData.details}
+                onChange={(e) =>
+                  setFormData({ ...formData, details: e.target.value })
+                }
+                placeholder="Tell me about your project..."
+                className="w-full resize-none rounded-xl border border-white/10 bg-black/30 p-4 text-sm outline-none transition placeholder:text-white/30 focus:border-lime-400"
               />
             </div>
 
+            {/* Submit */}
             <button
               type="submit"
-              className="w-full bg-lime-400 text-black font-bold tracking-widest py-4 rounded-lg hover:bg-lime-300 transition"
+              className="group flex w-full items-center justify-center gap-3 rounded-xl bg-lime-400 py-4 font-bold tracking-widest text-black transition duration-300 hover:bg-lime-300 hover:shadow-[0_0_30px_rgba(163,230,53,0.2)]"
             >
-              SEND MESSAGE ↗
+              <FaWhatsapp className="text-xl" />
+              SEND VIA WHATSAPP
+              <FaArrowUpRightFromSquare className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
             </button>
+
+            <p className="text-center text-xs text-white/30">
+              You'll be redirected to WhatsApp to send your enquiry.
+            </p>
 
           </form>
         </div>
