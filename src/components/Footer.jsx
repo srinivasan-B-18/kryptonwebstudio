@@ -100,8 +100,8 @@ const Footer = () => {
             </h3>
 
             <ul className="space-y-5 text-gray-400">
-              <li><Link href="#home" className="hover:text-lime-400 transition">Home</Link></li>
-              <li><Link href="#about" className="hover:text-lime-400 transition">About</Link></li>
+              <li><Link href="/" className="hover:text-lime-400 transition">Home</Link></li>
+              <li><Link href="/about" className="hover:text-lime-400 transition">About</Link></li>
             </ul>
 
           </div>

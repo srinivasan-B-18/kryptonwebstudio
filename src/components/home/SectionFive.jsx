@@ -140,17 +140,6 @@ const SectionFive = () => {
                     {project.name}
                   </h2>
 
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-white/20 px-3 py-2 text-[10px] text-gray-300 transition-colors duration-300 group-hover:border-lime-500/50 sm:text-xs"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-
                 </div>
 
                 <p className="mt-4 max-w-xl text-sm leading-7 text-gray-400 sm:text-base">

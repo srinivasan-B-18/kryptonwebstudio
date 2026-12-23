@@ -1,5 +1,6 @@
 import Banner from '@/components/home/Banner'
 import ContactUs from '@/components/home/ContactUs'
+import Pricing from '@/components/home/Pricing'
 import SectionFive from '@/components/home/SectionFive'
 import SectionFour from '@/components/home/SectionFour'
 import SectionOne from '@/components/home/SectionOne'
@@ -14,6 +15,7 @@ const page = () => {
       <SectionOne/>
       <SectionThree/>
       <SectionThreeMobile/>
+      <Pricing/>
       <SectionFour/>
       <SectionFive/>
       <ContactUs/>

@@ -12,25 +12,25 @@ const SectionOne = () => {
 
     const services = [
         {
-            title: 'Website Design',
+            title: 'Website Development',
             description: 'We create modern, visually engaging website designs that reflect your brand identity and deliver a smooth user experience.',
             icon: image.icon1,
             img: image.d10
         },
         {
-            title: 'Hosting & Security',
-            description: 'Reliable hosting and essential security practices help keep your website protected, accessible, and running smoothly.',
+            title: 'E-Commerce Development',
+            description: 'Online stores, product catalogues, shopping carts, product pages and WhatsApp-based ordering systems.',
             icon: image.icon2,
             img: image.d4
         },
         {
-            title: 'Content Writing',
-            description: 'We craft clear, engaging website content that communicates your message and helps visitors understand your business.',
+            title: 'Website Redesign',
+            description: 'We transform outdated websites into modern, visually appealing, and responsive digital experiences with improved design, usability, and performance',
             icon: image.icon3,
             img: image.d5
         },
         {
-            title: 'Web Maintenance',
+            title: 'Website Maintenance & Support',
             description: 'Keep your website updated, secure, and performing well with ongoing maintenance and regular improvements.',
             icon: image.icon4,
             img: image.d6
@@ -100,13 +100,13 @@ const SectionOne = () => {
 
                 <Image
                     src={image.shape_g1}
-                    alt=""
+                    alt="shape_1"
                     className="absolute -right-3 -top-4 h-12 w-12 sm:h-16 sm:w-16 md:-right-5 md:-top-5 md:h-20 md:w-20"
                 />
 
                 <Image
                     src={image.shape4}
-                    alt=""
+                    alt="shape_2"
                     className="absolute -bottom-2 -left-2 w-2/3"
                 />
 
@@ -178,7 +178,7 @@ const SectionOne = () => {
                                     src={service.img}
                                     width={200}
                                     height={200}
-                                    alt=""
+                                    alt="service_img"
                                     className="h-auto w-32 object-contain sm:w-40 md:w-48"
                                 />
 
@@ -194,7 +194,7 @@ const SectionOne = () => {
 
                                 <Image
                                     src={service.icon}
-                                    alt=""
+                                    alt="service_icon"
                                     className="h-14 w-14 object-contain sm:h-16 sm:w-16"
                                 />
 
@@ -202,12 +202,6 @@ const SectionOne = () => {
 
                             {/* Title */}
                             <div className="relative mt-7">
-
-                                <Image
-                                    src={image.shape5}
-                                    alt=""
-                                    className="absolute -left-3 top-1 w-14 opacity-70"
-                                />
 
                                 <h3 className="relative text-lg font-bold tracking-wider sm:text-xl">
                                     {service.title}
